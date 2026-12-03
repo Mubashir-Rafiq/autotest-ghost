@@ -1,8 +1,7 @@
 # Ghost
 
 [![CI](https://github.com/Mubashir-Rafiq/autotest-ghost/actions/workflows/ci.yml/badge.svg)](https://github.com/Mubashir-Rafiq/autotest-ghost/actions/workflows/ci.yml)
-[![PyPI version](https://img.shields.io/pypi/v/autotest-ghost.svg)](https://pypi.org/project/autotest-ghost/)
-[![Python versions](https://img.shields.io/pypi/pyversions/autotest-ghost.svg)](https://pypi.org/project/autotest-ghost/)
+[![Python 3.11 | 3.12 | 3.13](https://img.shields.io/badge/python-3.11%20%7C%203.12%20%7C%203.13-blue.svg)](pyproject.toml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
 Ghost watches your Python files. Every time you save one, it writes a `pytest`
@@ -19,24 +18,24 @@ you instead of touching the test.
 
 ## Installation
 
-Install from PyPI with `pip` or `uv`:
+Ghost is not on PyPI yet. Install it straight from GitHub with `pip` or `uv`:
 
 ```bash
-pip install autotest-ghost
+pip install "autotest-ghost @ git+https://github.com/Mubashir-Rafiq/autotest-ghost"
 ```
 
 Or install with optional provider extras:
 
 ```bash
-pip install "autotest-ghost[all]"       # includes openai + anthropic SDKs
-pip install "autotest-ghost[openai]"    # OpenAI SDK only
-pip install "autotest-ghost[anthropic]" # Anthropic SDK only
+pip install "autotest-ghost[all] @ git+https://github.com/Mubashir-Rafiq/autotest-ghost"       # openai + anthropic SDKs
+pip install "autotest-ghost[openai] @ git+https://github.com/Mubashir-Rafiq/autotest-ghost"    # OpenAI SDK only
+pip install "autotest-ghost[anthropic] @ git+https://github.com/Mubashir-Rafiq/autotest-ghost" # Anthropic SDK only
 ```
 
-Or run directly without installing via `uvx`:
+Or run it without installing via `uvx` (the command is `ghost`):
 
 ```bash
-uvx autotest-ghost --help
+uvx --from "autotest-ghost[all] @ git+https://github.com/Mubashir-Rafiq/autotest-ghost" ghost --help
 ```
 
 ---
