@@ -158,20 +158,9 @@ async def test_job_queue_cancellation_no_double_task_done() -> None:
             "Done."
         ),
         # Unfenced code with leading/trailing whitespace
-        (
-            "\n\nimport pytest\n\n"
-            "def test_bare():\n"
-            "    assert 1 == 1\n\n"
-        ),
+        ("\n\nimport pytest\n\ndef test_bare():\n    assert 1 == 1\n\n"),
         # Markdown without python language tag
-        (
-            "Here is the test:\n"
-            "```\n"
-            "import pytest\n"
-            "def test_notag():\n"
-            "    assert 2 == 2\n"
-            "```\n"
-        ),
+        ("Here is the test:\n```\nimport pytest\ndef test_notag():\n    assert 2 == 2\n```\n"),
     ],
 )
 def test_clean_llm_response_extracts_valid_python(raw_llm_output: str) -> None:
@@ -498,9 +487,7 @@ async def test_runner_timeout_deadlock_prevention(tmp_path: Path) -> None:
     """A hanging test exceeding timeout must terminate cleanly and report TIMEOUT."""
     hanging_test = tmp_path / "test_hanging.py"
     hanging_test.write_text(
-        "import time\n"
-        "def test_hang():\n"
-        "    time.sleep(5.0)\n",
+        "import time\ndef test_hang():\n    time.sleep(5.0)\n",
         encoding="utf-8",
     )
 

@@ -276,9 +276,7 @@ async def run_test(
             timed_out = True
             await _kill_process_group(proc)
             try:
-                stdout_bytes, stderr_bytes = await asyncio.wait_for(
-                    proc.communicate(), timeout=2.0
-                )
+                stdout_bytes, stderr_bytes = await asyncio.wait_for(proc.communicate(), timeout=2.0)
             except TimeoutError:
                 stdout_bytes, stderr_bytes = b"", b"[ghost: pipe closed after timeout]"
 
